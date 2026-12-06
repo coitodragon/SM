@@ -18,9 +18,7 @@ for i in range(48):
     names.append(v[o + 1:o + 1 + v[o]].decode('latin1')); o += 31
 ts = struct.unpack_from('<336d', v, 60965)
 AE, FE, IMAX, CAP = ts[0:48], ts[48:96], ts[96:144], ts[144:192]
-FSM = {14: 'M', 25: 'M', 37: 'M', 38: 'M'}
-for k in (17, 18, 19, 20, 21, 22, 24, 26, 27, 32, 33, 34, 35):
-    FSM[k] = 'Z'
+FSM = {}  # SM default: all 'Actual'; per-condition modes come from the .LDP (@828)
 
 rows = [struct.unpack_from('<11d', t, i * 88) for i in range(len(t) // 88)]
 bd = [0] + [i for i in range(1, len(rows)) if rows[i][3] < rows[i - 1][3]] + [len(rows)]
@@ -37,7 +35,8 @@ HB = [hr[i * 287:(i + 1) * 287] for i in range(8)]
 hydro = dict(trims=[-6, -5, -4, -3, -2, -1, 0, 1], d=[R(r[0], 3) for r in HB[0]],
              D=[[R(r[1], 1) for r in blk] for blk in HB], tpc=[[R(r[2], 3) for r in blk] for blk in HB],
              mtc=[[R(r[3], 2) for r in blk] for blk in HB], lcb=[[R(r[4] - MID, 3) for r in blk] for blk in HB],
-             lcf=[[R(r[5] - MID, 3) for r in blk] for blk in HB], kmt=[[R(r[6], 3) for r in blk] for blk in HB])
+             lcf=[[R(r[5] - MID, 3) for r in blk] for blk in HB], kmt=[[R(r[6], 3) for r in blk] for blk in HB],
+             kb=[[R(r[8], 3) for r in blk] for blk in HB])
 
 kv = struct.unpack_from('<5942d', v, 1645)
 flood = [kv[1 + i * 9:1 + i * 9 + 9] for i in range(55)]
@@ -47,6 +46,11 @@ KN = dict(trims=[-6, -5, -4, -3, -2, -1, 0, 1, 2], ang=[0.1, 5, 10, 20, 30, 40, 
           disp=[[R(r[0], 0) for r in blk] for blk in kn], v=[[[R(x, 3) for x in r[1:9]] for r in blk] for blk in kn])
 FLOOD = dict(trims=[-6, -5, -4, -3, -2, -1, 0, 1], disp=[R(r[0], 0) for r in flood], v=[[R(x, 2) for x in r[1:9]] for r in flood])
 
+wa = struct.unpack_from('<1761d', v, 63849)
+WEATHER = dict(trims=[-6, -5, -4, -3, -2, -1, 0, 1], d=[R(wa[i * 4], 3) for i in range(55)],
+               area=[[R(wa[(b * 55 + i) * 4 + 1], 1) for i in range(55)] for b in range(8)],
+               arm=[[R(wa[(b * 55 + i) * 4 + 2], 3) for i in range(55)] for b in range(8)],
+               lwl=[[R(wa[(b * 55 + i) * 4 + 3], 3) for i in range(55)] for b in range(8)], ak=65.85, breadth=45.6)
 fr = struct.unpack_from('<966d', v, 51749)
 frames = dict(x=[R(x, 3) for x in fr[0:322]], no=[R(x, 3) for x in fr[322:644]])
 light = struct.unpack_from('<5d', v, 77961)
@@ -73,7 +77,7 @@ CONSTS = [
     dict(n='UNKNOWN', ae=-5.0, fe=284.0, lcg=0.0, vcg=0.0, w=[0, 0, 0]),
 ]
 stab = dict(src='ShipManager-88 INITDATA (tank, vessel, hydro, intpbnjn)', mid=MID, lbp=275.0,
-            tanks=tanks, hydro=hydro, kn=KN, flood=FLOOD, frames=frames, light=LIGHT, bj=BJ, allow=ALLOW, consts=CONSTS)
+            tanks=tanks, hydro=hydro, weather=WEATHER, kn=KN, flood=FLOOD, frames=frames, light=LIGHT, bj=BJ, allow=ALLOW, consts=CONSTS)
 
 js = open(OUT, encoding='utf-8').read()
 pre = 'window.SHIPS_DATA='

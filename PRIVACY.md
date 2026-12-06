@@ -1,33 +1,33 @@
-# Политика конфиденциальности — LNG Лодикатор
+# Privacy policy — LNG Loadicator
 
-Разработчик: coitodragon. Приложение сделано по принципам app-engine: данные на устройстве, без рекламы и трекеров.
+Developer: coitodragon. Built on app-engine principles: data stays on the device, no ads, no trackers.
 
-## Что собирается
+## What is collected
 
-Ничего. Нет аккаунтов, рекламы, аналитики, трекеров. Мы не получаем, не храним и не продаём ваши данные.
+Nothing. No accounts, ads, analytics or trackers. We do not receive, store or sell your data.
 
-## Где ваши данные
+## Where your data lives
 
-- Уровни, кондиции, план и журнал изменений хранятся в памяти приложения на этом телефоне.
-- PDF-отчёты и резервные копии сохраняются в Download/LNG Loadicator только по вашей кнопке.
-- Файлы кондиций SM (.LDP) приложение читает только тогда, когда вы сами выбираете их; они никуда не отправляются.
-- Таблицы танков взяты из ShipManager судна и лежат внутри приложения. Это резервный расчёт, а не одобренный классом прибор.
+- Conditions, saved conditions, plan and change log stay in the app's storage on this phone.
+- PDF reports, .LDP files and backups are saved to Download/LNG Loadicator only when you tap the button.
+- SM condition files (.LDP) are read only when you pick them; nothing is sent anywhere.
+- Tank and hull tables come from the ship's ShipManager and are inside the app. This is a backup calculation, not a class-approved loading instrument.
 
-## Разрешения
+## Permissions
 
-- **Выбор файлов** — открыть файлы кондиций SM (.LDP) и резервную копию, которые вы выбираете сами; отдельного разрешения не нужно
-- **Папка Download/LNG Loadicator** — сохранить PDF-отчёт и резервную копию по вашей кнопке; отдельного разрешения не нужно
-- **Интернет** — проверять и скачивать обновления с GitHub
-- **Установка приложений** — поставить скачанное обновление через установщик Android, только после вашего подтверждения
+- **File picker** — open SM condition files (.LDP) and backups that you choose; no separate permission
+- **Download/LNG Loadicator folder** — save the PDF report, .LDP and backup when you tap the button; no separate permission
+- **Internet** — check for and download updates from GitHub
+- **Install apps** — install a downloaded update through the Android installer, only after you confirm
 
-## Интернет
+## Internet
 
-Версия с GitHub обращается только к github.com, чтобы проверить и скачать обновление. Версия для Google Play интернетом не пользуется.
+The GitHub build contacts only github.com to check for and download updates. The Google Play build does not use the internet.
 
-## Удаление данных
+## Deleting data
 
-Удаление приложения стирает его данные с телефона. Фото и файлы в общих папках (Pictures, Download, Music) остаются, их можно удалить вручную.
+Uninstalling erases the app data on the phone. Photos and files in shared folders (Pictures, Download, Music) stay; delete them manually if needed.
 
-## Связь
+## Contact
 
-Вопросы и идеи: раздел Issues этого репозитория.
+Questions and ideas: the Issues section of this repository.
